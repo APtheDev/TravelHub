@@ -16,22 +16,15 @@ class Trip(models.Model):
     end_date = models.DateField()
 
     status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.PLANNED
+        max_length=20, choices=Status.choices, default=Status.PLANNED
     )
 
     owner = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name="owned_trips"
+        User, on_delete=models.CASCADE, related_name="owned_trips"
     )
 
     participants = models.ManyToManyField(
-        User,
-        through="Participation",
-        related_name="trips",
-        blank=True
+        User, through="Participation", related_name="trips", blank=True
     )
 
     def __str__(self):
@@ -46,9 +39,7 @@ class Destination(models.Model):
     departure_date = models.DateField()
 
     trip = models.ForeignKey(
-        Trip,
-        on_delete=models.CASCADE,
-        related_name="destinations"
+        Trip, on_delete=models.CASCADE, related_name="destinations"
     )
 
     def __str__(self):
@@ -69,22 +60,15 @@ class Activity(models.Model):
     description = models.TextField(blank=True)
 
     category = models.CharField(
-        max_length=20,
-        choices=Category.choices,
-        default=Category.OTHER
+        max_length=20, choices=Category.choices, default=Category.OTHER
     )
 
     date = models.DateField()
 
-    cost = models.DecimalField(
-        max_digits=10,
-        decimal_places=2
-    )
+    cost = models.DecimalField(max_digits=10, decimal_places=2)
 
     destination = models.ForeignKey(
-        Destination,
-        on_delete=models.CASCADE,
-        related_name="activities"
+        Destination, on_delete=models.CASCADE, related_name="activities"
     )
 
     def __str__(self):
@@ -98,31 +82,22 @@ class Participation(models.Model):
         PARTICIPANT = "participant", "Participant"
 
     user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name="participations"
+        User, on_delete=models.CASCADE, related_name="participations"
     )
 
     trip = models.ForeignKey(
-        Trip,
-        on_delete=models.CASCADE,
-        related_name="participations"
+        Trip, on_delete=models.CASCADE, related_name="participations"
     )
 
     role = models.CharField(
-        max_length=20,
-        choices=Role.choices,
-        default=Role.PARTICIPANT
+        max_length=20, choices=Role.choices, default=Role.PARTICIPANT
     )
 
     joined_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["user", "trip"],
-                name="unique_user_trip"
-            )
+            models.UniqueConstraint(fields=["user", "trip"], name="unique_user_trip")
         ]
 
     def __str__(self):
