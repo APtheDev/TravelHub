@@ -9,6 +9,7 @@ export interface Trip {
     status: TripStatus;
     owner: number;
     participants: number[];
+    image_url: string;
 }
 
 export interface CreateTripData {
@@ -17,4 +18,5 @@ export interface CreateTripData {
     start_date: string;
     end_date: string;
     status: TripStatus;
+    image_url?: string;
 }

@@ -1,6 +1,7 @@
 import type { Trip } from "@/types/trip";
 import { deleteTripAction } from "@/app/trips/actions";
 import Link from "next/link";
+import TripImageForm from "@/components/TripImageForm";
 
 interface TripListProps {
     trips: Trip[];
@@ -18,12 +19,26 @@ export default function TripList({ trips }: TripListProps) {
                         className="bg-gray-800 text-white p-6 rounded-lg shadow-lg"
                     >
                         <h3 className="text-xl font-bold mb-3">{trip.title}</h3>
+                        {trip.image_url && (
+                            <img
+                                src={trip.image_url}
+                                alt={`Photo du voyage ${trip.title}`}
+                                className="mb-4 h-48 w-full rounded-lg object-cover"
+                            />
+                        )}
 
+                        <TripImageForm tripId={trip.id} />
                         <p>{trip.description}</p>
 
                         <p>Départ : {trip.start_date}</p>
                         <p>Retour : {trip.end_date}</p>
                         <p>Statut : {trip.status}</p>
+                        <Link
+                            href={`/trips/${trip.id}`}
+                            className="mr-4 underline"
+                        >
+                            Voir les destinations
+                        </Link>
                         <Link
                             href={`/trips/${trip.id}/edit`}
                             className="inline-block bg-blue-600 hover:bg-blue-700 text-white p-2 rounded mt-4"

@@ -1,4 +1,5 @@
 import type { Trip, CreateTripData } from "@/types/trip";
+import { redirect } from "next/navigation";
 
 export async function getTrips(accessToken: string): Promise<Trip[]> {
     const apiUrl = process.env.DJANGO_API_URL;
@@ -9,6 +10,9 @@ export async function getTrips(accessToken: string): Promise<Trip[]> {
             Authorization: `Bearer ${accessToken}`,
         },
     });
+    if (response.status === 401) {
+    redirect("/login");
+}
     if (!response.ok) {
         throw new Error(`Erreur HTTP : ${response.status}`);
     }

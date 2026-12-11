@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTrips } from "@/services/tripServices";
 import TripList from "@/components/TripList";
 import TripForm from "@/components/TripForm";
+import LogoutButton from "@/components/LogoutButton";
 
 export default async function DashboardPage() {
     const cookieStore = await cookies();
@@ -20,7 +21,7 @@ export default async function DashboardPage() {
             <h1 className="text-3xl md:text-5xl font-bold">
                 Bienvenue sur TravelHub !
             </h1>
-
+             <LogoutButton />
             <h2 className="text-2xl font-bold">
                 Mes voyages
             </h2>

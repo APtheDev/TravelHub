@@ -5,6 +5,7 @@ import { getTrip } from "@/services/tripServices";
 import TripForm from "@/components/TripForm";
 import Link from "next/link";
 
+
 interface EditTripPageProps {
     params: Promise<{ id: string }>;
 }

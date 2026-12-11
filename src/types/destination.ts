@@ -3,6 +3,7 @@ export interface Destination {
     city: string;
     country: string;
     arrival_date: string;
+    activities: { id: string; name: string; date: string }[];
     departure_date: string;
     trip: number;
 }
