@@ -12,6 +12,7 @@ class Trip(models.Model):
 
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
+    image_url = models.URLField(max_length=1000, blank=True, default="")
     start_date = models.DateField()
     end_date = models.DateField()
 

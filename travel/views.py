@@ -1,4 +1,6 @@
 
+from typing import cast
+
 from django.contrib.auth.models import User
 from django.db import transaction
 from django.http import JsonResponse
@@ -6,6 +8,7 @@ from django.http import JsonResponse
 from graphene_django.views import GraphQLView
 
 from rest_framework import status
+from rest_framework.request import Request
 from rest_framework.decorators import action
 from rest_framework.exceptions import AuthenticationFailed, PermissionDenied
 from rest_framework.generics import CreateAPIView
@@ -298,7 +301,8 @@ class UserViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        search = self.request.query_params.get("search", "").strip()
+        request = cast(Request, self.request)
+        search = request.query_params.get("search", "").strip()
 
         if len(search) < 2:
             return User.objects.none()
