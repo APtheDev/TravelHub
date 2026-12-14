@@ -1,13 +1,20 @@
 "use server";
-import { deleteTrip } from "@/services/tripServices";
+
+import {
+    createTrip,
+    deleteTrip,
+    updateTrip,
+} from "@/services/tripServices";
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createTrip } from "@/services/tripServices";
 import type { CreateTripData } from "@/types/trip";
-import { updateTrip } from "@/services/tripServices";
 
-export async function createTripAction(formData: FormData) {
+export async function createTripAction(
+    previousState: string,
+    formData: FormData
+): Promise<string> {
     const cookieStore = await cookies();
     const token = cookieStore.get("access_token")?.value;
 
@@ -24,16 +31,23 @@ export async function createTripAction(formData: FormData) {
     };
 
     if (!tripData.title || !tripData.start_date || !tripData.end_date) {
-        throw new Error("Veuillez remplir les champs obligatoires.");
+        return "Veuillez remplir les champs obligatoires.";
     }
 
     if (tripData.start_date > tripData.end_date) {
-        throw new Error("La date de départ doit précéder la date de retour.");
+        return "La date de retour ne peut pas précéder la date de départ.";
     }
 
-    await createTrip(token, tripData);
+    try {
+        await createTrip(token, tripData);
+    } catch (error) {
+        console.error("Erreur de création :", error);
+        return "Impossible de créer le voyage.";
+    }
 
     revalidatePath("/dashboard");
+
+    return "";
 }
 
 export async function deleteTripAction(formData: FormData) {
@@ -55,7 +69,10 @@ export async function deleteTripAction(formData: FormData) {
     revalidatePath("/dashboard");
 }
 
-export async function updateTripAction(formData: FormData) {
+export async function updateTripAction(
+    previousState: string,
+    formData: FormData
+): Promise<string> {
     const cookieStore = await cookies();
     const token = cookieStore.get("access_token")?.value;
 
@@ -73,18 +90,23 @@ export async function updateTripAction(formData: FormData) {
     };
 
     if (!Number.isSafeInteger(tripId) || tripId <= 0) {
-        throw new Error("Identifiant invalide.");
+        return "Identifiant invalide.";
     }
 
     if (!tripData.title || !tripData.start_date || !tripData.end_date) {
-        throw new Error("Champs obligatoires manquants.");
+        return "Veuillez remplir les champs obligatoires.";
     }
 
     if (tripData.start_date > tripData.end_date) {
-        throw new Error("Dates invalides.");
+        return "La date de retour ne peut pas précéder la date de départ.";
     }
 
-    await updateTrip(token, tripId, tripData);
+    try {
+        await updateTrip(token, tripId, tripData);
+    } catch (error) {
+        console.error("Erreur de modification :", error);
+        return "Impossible de modifier le voyage.";
+    }
 
     revalidatePath("/dashboard");
     redirect("/dashboard");
