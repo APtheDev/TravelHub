@@ -16,20 +16,22 @@ export default async function DashboardPage() {
     const trips = await getTrips(token);
 
     return (
-        <main className="flex flex-col items-start gap-6 text-white min-h-screen bg-gradient-to-tl from-gray-900 to-green-600 p-8">
+        <main className="min-h-screen bg-gradient-to-tl from-gray-900 to-green-600 p-4 md:p-8 text-white">
+            <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8">
+                <h1 className="text-3xl md:text-5xl font-bold text-center">
+                    Bienvenue sur TravelHub !
+                </h1>
 
-            <h1 className="text-3xl md:text-5xl font-bold">
-                Bienvenue sur TravelHub !
-            </h1>
-             <LogoutButton />
-            <h2 className="text-2xl font-bold">
-                Mes voyages
-            </h2>
+                <LogoutButton />
 
-            <TripList trips={trips} />
+                <h2 className="text-2xl font-bold text-center">Mes voyages</h2>
 
-            <TripForm />
+                <TripList trips={trips} />
 
+                <div className="w-full max-w-lg">
+                    <TripForm />
+                </div>
+            </div>
         </main>
     );
 }

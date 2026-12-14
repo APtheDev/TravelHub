@@ -9,14 +9,14 @@ interface TripListProps {
 
 export default function TripList({ trips }: TripListProps) {
     return (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
+        <ul className="mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-6">
             {trips.length === 0 ? (
                 <li>Aucun voyage trouvé.</li>
             ) : (
                 trips.map((trip) => (
                     <li
                         key={trip.id}
-                        className="bg-gray-800 text-white p-6 rounded-lg shadow-lg"
+                        className="w-full max-w-md bg-gray-800 text-white p-6 rounded-lg shadow-lg"
                     >
                         <h3 className="text-xl font-bold mb-3">{trip.title}</h3>
                         {trip.image_url && (
