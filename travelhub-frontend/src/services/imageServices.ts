@@ -20,7 +20,7 @@ export async function uploadTripImage(
     const extension = extensions[file.type];
 
     if (!extension) {
-        throw new Error("Format d’image non accepté.");
+        throw new Error("Format d'image non accepté.");
     }
 
     const filePath = `${tripId}/${crypto.randomUUID()}.${extension}`;
