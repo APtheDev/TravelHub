@@ -42,7 +42,7 @@ async function requestGraphQL<T>(
     variables: object,
 ): Promise<T> {
     const apiUrl = process.env.DJANGO_API_URL;
-    if (!apiUrl) throw new Error("L’adresse de Django est manquante.");
+    if (!apiUrl) throw new Error("L'adresse de Django est manquante.");
 
     const response = await fetch(`${apiUrl}/graphql/`, {
         method: "POST",
@@ -124,7 +124,7 @@ export async function createDestination(token: string, input: NewDestination) {
     );
 
     if (!data.createDestination.ok) {
-        throw new Error("La destination n’a pas été créée.");
+        throw new Error("La destination n'a pas été créée.");
     }
 }
 export async function updateDestination(
@@ -153,7 +153,7 @@ export async function updateDestination(
     );
 
     if (!data.updateDestination.ok) {
-        throw new Error("La destination n’a pas été modifiée.");
+        throw new Error("La destination n'a pas été modifiée.");
     }
 }
 export async function deleteDestination(token: string, destinationId: number) {
@@ -172,7 +172,7 @@ export async function deleteDestination(token: string, destinationId: number) {
     );
 
     if (!data.deleteDestination.ok) {
-        throw new Error("La destination n’a pas été supprimée.");
+        throw new Error("La destination n'a pas été supprimée.");
     }
 }
 interface NewActivity {
@@ -202,7 +202,7 @@ export async function createActivity(token: string, input: NewActivity) {
     );
 
     if (!data.createActivity.ok) {
-        throw new Error("L’activité n’a pas été créée.");
+        throw new Error("L'activité n'a pas été créée.");
     }
 }
 export async function updateActivity(
@@ -227,7 +227,7 @@ export async function updateActivity(
     );
 
     if (!data.updateActivity.ok) {
-        throw new Error("L’activité n'a pas été modifiée.");
+        throw new Error("L'activité n'a pas été modifiée.");
     }
 }
 
@@ -277,7 +277,7 @@ export async function getDestinationEnrichment(
     destinationId: number,
 ): Promise<DestinationEnrichment> {
     const apiUrl = process.env.DJANGO_API_URL;
-    if (!apiUrl) throw new Error("L’adresse de Django est manquante.");
+    if (!apiUrl) throw new Error("L'adresse de Django est manquante.");
 
     const response = await fetch(
         `${apiUrl}/api/destinations/${destinationId}/details/`,

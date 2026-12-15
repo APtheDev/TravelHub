@@ -37,7 +37,9 @@ export default function DestinationForm({
             className="grid max-w-lg gap-4 rounded-lg bg-gray-800 p-6 text-white"
         >
             <h2 className="text-xl font-bold">
-                {destination ? "Modifier la destination" : "Ajouter une destination"}
+                {destination
+                    ? "Modifier la destination"
+                    : "Ajouter une destination"}
             </h2>
 
             <label>
@@ -63,7 +65,7 @@ export default function DestinationForm({
             </label>
 
             <label>
-                Date d’arrivée
+                Date d'arrivée
                 <input
                     name="arrivalDate"
                     type="date"

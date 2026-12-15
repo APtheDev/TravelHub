@@ -36,8 +36,8 @@ export async function saveActivityAction(
             await updateActivity(token, activityId, fields);
         }
     } catch (error) {
-        console.error("Échec de l’enregistrement de l’activité", error);
-        return "Impossible d’enregistrer l’activité. Vérifie la date et le coût.";
+        console.error("Échec de l'enregistrement de l'activité", error);
+        return "Impossible d'enregistrer l'activité. Vérifie la date et le coût.";
     }
 
     revalidatePath(`/trips/${tripId}`);
@@ -60,8 +60,8 @@ export async function deleteActivityAction(
     try {
         await deleteActivity(token, activityId);
     } catch (error) {
-        console.error("Échec de la suppression de l’activité", error);
-        return "Impossible de supprimer l’activité. Réessaie.";
+        console.error("Échec de la suppression de l'activité", error);
+        return "Impossible de supprimer l'activité. Réessaie.";
     }
 
     revalidatePath(`/trips/${tripId}`);
